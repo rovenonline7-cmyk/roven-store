@@ -1,1 +1,1001 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROVEN — Old Soul. New Style.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brown: #4B2E1E;
+      --brown-dark: #331e12;
+      --cream: #F5EBD7;
+      --cream-soft: #fbf5ea;
+      --olive: #556B2F;
+      --olive-light: #6c8540;
+      --text-main: #4B2E1E;
+      --text-muted: #6e5c52;
+      --border: rgba(75, 46, 30, 0.18);
+      --hero-grad: linear-gradient(135deg, #4B2E1E, #2f1b10);
+      --hero-text: #F5EBD7;
+      --card-bg-img: #e8dcc6;
+    }
+
+    body.dark-mode {
+      --brown: #e6d5b8;
+      --brown-dark: #140e0a;
+      --cream: #16120f;
+      --cream-soft: #211b17;
+      --olive: #7b9647;
+      --olive-light: #91b056;
+      --text-main: #f3e8d2;
+      --text-muted: #b8a692;
+      --border: rgba(245, 235, 215, 0.16);
+      --hero-grad: linear-gradient(135deg, #2b1a11, #19220e);
+      --hero-text: #f5ebd7;
+      --card-bg-img: #2b231d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, h4 { font-family: 'Cinzel', serif; letter-spacing: 0.08em; }
+
+    /* Intro Splash Screen Animation */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
+    }
+    #splash-screen.hide {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .splash-star {
+      width: 34px;
+      height: 34px;
+      fill: var(--olive);
+      margin-bottom: 10px;
+      animation: spinPulse 1.8s ease-in-out infinite;
+    }
+    .splash-logo {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 8vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--text-main);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: introReveal 0.95s ease forwards 0.15s;
+    }
+    .splash-tag {
+      font-size: 0.82rem;
+      letter-spacing: 0.3em;
+      color: var(--olive);
+      font-weight: 600;
+      margin-top: 8px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: introReveal 0.9s ease forwards 0.5s;
+    }
+    @keyframes introReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spinPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.15) rotate(15deg); }
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-title { font-family: 'Cinzel', serif; font-size: 1.55rem; font-weight: 700; letter-spacing: 0.15em; }
+    .brand-sub { font-size: 0.62rem; letter-spacing: 0.22em; color: var(--olive); font-weight: 600; text-transform: uppercase; }
+    .header-controls { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 0.58rem 1rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-brown { background: var(--brown); color: var(--cream); }
+    body.dark-mode .btn-brown { background: #e6d5b8; color: #16120f; }
+    .btn-olive { background: var(--olive); color: #ffffff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.75rem; }
+
+    /* Hero */
+    .hero {
+      margin: 1.2rem 1.2rem 1rem;
+      padding: 2.2rem 1.5rem;
+      background: var(--hero-grad);
+      color: var(--hero-text);
+      border-radius: 8px;
+    }
+    .hero h1 { font-size: clamp(1.65rem, 4vw, 2.6rem); margin: 0.5rem 0 0.9rem; }
+
+    /* Sync status pill */
+    .sync-bar {
+      padding: 0 1.2rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Categories & Grid */
+    .cats { padding: 0 1.2rem; display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+    .cat-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--cream-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .cat-btn.active { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+    body.dark-mode .cat-btn.active { background: #e6d5b8; color: #16120f; }
+
+    .grid {
+      padding: 0 1.2rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 1.4rem;
+    }
+    .card {
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img { width: 100%; height: 250px; object-fit: cover; background: var(--card-bg-img); }
+    .card-body { padding: 1rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+    .badge-out {
+      position: absolute; top: 10px; left: 10px;
+      background: #22160f; color: #f5ebd7;
+      padding: 4px 8px; font-size: 0.72rem; font-weight: 600; border-radius: 3px;
+    }
+    .sizes { display: flex; gap: 5px; }
+    .sz { padding: 4px 9px; border: 1px solid var(--border); background: none; color: var(--text-main); cursor: pointer; font-size: 0.75rem; border-radius: 3px; }
+    .sz.sel { background: var(--olive); color: #fff; border-color: var(--olive); }
+
+    /* Modals & Drawers */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.68);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem;
+    }
+    .box {
+      background: var(--cream);
+      color: var(--text-main);
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.4rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .inp, .sel-inp {
+      width: 100%;
+      padding: 0.6rem;
+      margin-top: 0.35rem;
+      border: 1px solid var(--border);
+      background: var(--cream-soft);
+      border-radius: 4px;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .lbl {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.7rem;
+      color: var(--text-main);
+    }
+    .admin-section {
+      background: var(--cream-soft);
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.2rem;
+    }
+    .tab-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.7rem;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.82rem; }
+    th, td { padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--border); text-align: left; }
+
+    .preview-thumb {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 1.2rem;
+      background: var(--cream-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro Animation -->
+  <div id="splash-screen">
+    <svg class="splash-star" viewBox="0 0 24 24">
+      <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+    </svg>
+    <div class="splash-logo">ROVEN</div>
+    <div class="splash-tag">Old Soul. New Style.</div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div>
+      <div class="brand-title">ROVEN</div>
+      <div class="brand-sub">Old Soul. New Style.</div>
+    </div>
+    <div class="header-controls">
+      <button type="button" class="btn btn-outline btn-sm" id="theme-toggle-btn" onclick="toggleDarkMode()">Dark</button>
+      <button type="button" class="btn btn-brown" onclick="openCart()">Bag (<span id="bag-count">0</span>)</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div id="hero-kicker-view" style="font-size:0.75rem; letter-spacing:0.2em; color:#d8c7a8; text-transform:uppercase;">EXECUTIVE MENSWEAR COLLECTION</div>
+    <h1 id="hero-title-view">Timeless Silhouettes Crafted for Modern Presence.</h1>
+    <p id="hero-desc-view" style="font-size:0.9rem; opacity:0.9;">Refined shirts, structured overshirts, tailored trousers, and everyday essentials.</p>
+  </div>
+
+  <div class="sync-bar">
+    <span id="sync-status">Cloud Sync: Connecting...</span>
+  </div>
+
+  <!-- Categories -->
+  <div class="cats" id="cat-list"></div>
+
+  <!-- Products -->
+  <div class="grid" id="prod-grid"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div><strong>ROVEN</strong> — Old Soul. New Style.</div>
+    <button type="button" class="btn btn-brown" onclick="openOwner()">Owner Dashboard</button>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div class="overlay" id="cart-modal">
+    <div class="box" style="max-width:420px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Your Bag</h2>
+        <button type="button" class="btn btn-outline" onclick="closeCart()">Close</button>
+      </div>
+      <div id="bag-items" style="margin:1rem 0;"></div>
+      <div style="font-weight:700; margin-bottom:0.8rem;">Total: ₹<span id="bag-total">0</span></div>
+      <input type="text" id="c-name" class="inp" placeholder="Your Full Name" />
+      <input type="tel" id="c-phone" class="inp" placeholder="Mobile Number" />
+      <textarea id="c-addr" class="inp" rows="2" placeholder="Delivery Address"></textarea>
+      <button type="button" class="btn btn-olive" style="width:100%; margin-top:1rem;" onclick="sendWhatsApp()">Order via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Owner Modal -->
+  <div class="overlay" id="owner-modal">
+    <div class="box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Owner Dashboard</h2>
+        <button type="button" class="btn btn-outline" onclick="closeOwner()">Close</button>
+      </div>
+
+      <!-- Login -->
+      <div id="login-box" style="margin-top:1.2rem;">
+        <label class="lbl">Enter Password:</label>
+        <input type="password" id="o-pass" class="inp" placeholder="Password" />
+        <button type="button" class="btn btn-brown" style="margin-top:0.8rem;" onclick="checkOwner()">Login</button>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="dash-box" style="display:none;">
+        <div class="tab-row">
+          <button type="button" class="btn btn-brown btn-sm" id="tab-products-btn" onclick="switchAdminTab('products')">Products &amp; Stock</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tab-page-btn" onclick="switchAdminTab('page')">Customer Page Editor</button>
+        </div>
+
+        <!-- TAB 1: PRODUCTS & STOCK -->
+        <div id="admin-tab-products" style="margin-top:1rem;">
+          <div class="admin-section">
+            <h3>Add New Product</h3>
+
+            <label class="lbl">Product Name</label>
+            <input type="text" id="p-name" class="inp" placeholder="e.g. Roven Olive Overshirt" />
+
+            <label class="lbl">Category</label>
+            <select id="p-cat" class="sel-inp"></select>
+
+            <label class="lbl">Price (₹)</label>
+            <input type="number" id="p-price" class="inp" placeholder="Price in ₹" />
+
+            <label class="lbl">Initial Stock</label>
+            <input type="number" id="p-stock" class="inp" placeholder="Stock quantity" />
+
+            <label class="lbl">Upload Image (Phone Gallery / Files)</label>
+            <input type="file" id="p-file" class="inp" accept="image/*" onchange="handleNewImageFile(event)" />
+            <img id="new-img-preview" class="preview-thumb" alt="Preview" />
+
+            <button type="button" class="btn btn-olive" style="margin-top:0.9rem;" onclick="createProduct()">+ Add Product</button>
+          </div>
+
+          <div class="admin-section">
+            <h3>Inventory, Sales &amp; Edit</h3>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Sold</th>
+                    <th>Left</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-table"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Edit Selected Product Box -->
+          <div class="admin-section" id="edit-prod-box" style="display:none;">
+            <h3>Edit Product Details</h3>
+            <input type="hidden" id="edit-id" />
+
+            <label class="lbl">Product Name</label>
+            <input type="text" id="edit-name" class="inp" />
+
+            <label class="lbl">Category</label>
+            <select id="edit-cat" class="sel-inp"></select>
+
+            <label class="lbl">Price (₹)</label>
+            <input type="number" id="edit-price" class="inp" />
+
+            <label class="lbl">Remaining Stock</label>
+            <input type="number" id="edit-stock" class="inp" />
+
+            <label class="lbl">Sold Count</label>
+            <input type="number" id="edit-sold" class="inp" />
+
+            <label class="lbl">Change Image (Optional — Gallery / Files)</label>
+            <input type="file" id="edit-file" class="inp" accept="image/*" onchange="handleEditImageFile(event)" />
+            <img id="edit-img-preview" class="preview-thumb" style="display:block;" alt="Edit Preview" />
+
+            <div style="display:flex; gap:0.5rem; margin-top:0.9rem;">
+              <button type="button" class="btn btn-olive" onclick="saveEditedProduct()">Save Changes</button>
+              <button type="button" class="btn btn-outline" onclick="cancelEditProduct()">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: CUSTOMER PAGE EDITOR -->
+        <div id="admin-tab-page" style="display:none; margin-top:1rem;">
+          <div class="admin-section">
+            <h3>Edit Customer Page Banner &amp; WhatsApp</h3>
+
+            <label class="lbl">Top Kicker Text</label>
+            <input type="text" id="set-kicker" class="inp" />
+
+            <label class="lbl">Main Heading (Hero Title)</label>
+            <input type="text" id="set-title" class="inp" />
+
+            <label class="lbl">Description Text</label>
+            <textarea id="set-desc" class="inp" rows="2"></textarea>
+
+            <label class="lbl">WhatsApp Order Number (with country code, e.g. 919744108263)</label>
+            <input type="text" id="set-wa" class="inp" />
+
+            <button type="button" class="btn btn-olive" style="margin-top:0.9rem;" onclick="savePageSettings()">Save Page Settings</button>
+          </div>
+
+          <div class="admin-section">
+            <h3>Manage Categories</h3>
+            <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+              <input type="text" id="new-cat-name" class="inp" style="margin-top:0;" placeholder="New category (e.g. Jackets)" />
+              <button type="button" class="btn btn-brown" onclick="addCategory()">Add</button>
+            </div>
+            <div id="manage-cat-list" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.8rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat for single-file reliability) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+
+  <script>
+    var DEFAULT_WA = "919744108263";
+    var OWNER_PASS = "123roven.com";
+    var FALLBACK_IMG = "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?auto=format&fit=crop&w=600&q=80";
+
+    var firebaseConfig = {
+      apiKey: "AIzaSyAzpNXWfplisgn6a5SMqOpJHf9_wdtjY3w",
+      authDomain: "roven-store.firebaseapp.com",
+      projectId: "roven-store",
+      storageBucket: "roven-store.firebasestorage.app",
+      messagingSenderId: "874043981594",
+      appId: "1:874043981594:web:5dde25359a741472d576a3",
+      measurementId: "G-SFKBXVP9Q3"
+    };
+
+    var db = null;
+    try {
+      firebase.initializeApp(firebaseConfig);
+      if (firebase.analytics) {
+        firebase.analytics();
+      }
+      db = firebase.firestore();
+    } catch (e) {
+      db = null;
+    }
+
+    var activeCat = "All";
+    var sizes = {};
+    var bag = [];
+    var tempNewImg = "";
+    var tempEditImg = "";
+    var isOwnerLoggedIn = false;
+
+    var defaultCats = ["Shirts", "T-Shirts", "Overshirts", "Trousers", "Accessories"];
+    var categories = JSON.parse(localStorage.getItem("roven_cats")) || defaultCats.slice();
+
+    var pageSettings = JSON.parse(localStorage.getItem("roven_page_settings")) || {
+      kicker: "EXECUTIVE MENSWEAR COLLECTION",
+      title: "Timeless Silhouettes Crafted for Modern Presence.",
+      desc: "Refined shirts, structured overshirts, tailored trousers, and everyday essentials.",
+      wa: DEFAULT_WA
+    };
+
+    var items = JSON.parse(localStorage.getItem("roven_items")) || [
+      { id: 1, name: "Olive Utility Overshirt", cat: "Overshirts", price: 2499, stock: 8, sold: 4, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, name: "Espresso Linen Shirt", cat: "Shirts", price: 1899, stock: 0, sold: 10, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "Sandstone Heavy Tee", cat: "T-Shirts", price: 1199, stock: 12, sold: 5, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    /* Dark Mode */
+    function applySavedTheme() {
+      var savedTheme = localStorage.getItem("roven_theme");
+      var isDark = savedTheme === "dark";
+      document.body.classList.toggle("dark-mode", isDark);
+      var btn = document.getElementById("theme-toggle-btn");
+      if (btn) btn.innerText = isDark ? "Light" : "Dark";
+    }
+
+    function toggleDarkMode() {
+      var isDark = !document.body.classList.contains("dark-mode");
+      document.body.classList.toggle("dark-mode", isDark);
+      localStorage.setItem("roven_theme", isDark ? "dark" : "light");
+      var btn = document.getElementById("theme-toggle-btn");
+      if (btn) btn.innerText = isDark ? "Light" : "Dark";
+    }
+
+    /* Splash Dismissal */
+    function hideSplash() {
+      var sp = document.getElementById("splash-screen");
+      if (sp) sp.classList.add("hide");
+    }
+    setTimeout(hideSplash, 2200);
+    setTimeout(hideSplash, 3500);
+
+    function setSyncText(txt) {
+      var el = document.getElementById("sync-status");
+      if (el) el.innerText = txt;
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem("roven_items", JSON.stringify(items));
+        localStorage.setItem("roven_cats", JSON.stringify(categories));
+        localStorage.setItem("roven_page_settings", JSON.stringify(pageSettings));
+      } catch (e) {
+        alert("Local storage limit reached! Try uploading a slightly smaller photo.");
+      }
+    }
+
+    function saveAllData() {
+      saveLocal();
+      if (!db) {
+        setSyncText("Cloud Sync: Local mode");
+        return;
+      }
+      setSyncText("Cloud Sync: Saving...");
+      db.collection("rovenStore").doc("mainData").set({
+        items: items,
+        categories: categories,
+        pageSettings: pageSettings,
+        updatedAt: Date.now()
+      }).then(function() {
+        setSyncText("Cloud Sync: Live & Saved");
+      }).catch(function() {
+        setSyncText("Cloud Sync: Saved locally (check Firestore rules)");
+      });
+    }
+
+    function startCloudListener() {
+      if (!db) {
+        setSyncText("Cloud Sync: Local mode");
+        return;
+      }
+      var docRef = db.collection("rovenStore").doc("mainData");
+      docRef.onSnapshot(function(doc) {
+        if (doc.exists) {
+          var data = doc.data() || {};
+          if (Array.isArray(data.items)) items = data.items;
+          if (Array.isArray(data.categories) && data.categories.length > 0) categories = data.categories;
+          if (data.pageSettings) pageSettings = data.pageSettings;
+          saveLocal();
+          applyPageSettings();
+          drawCats();
+          drawProducts();
+          if (isOwnerLoggedIn) {
+            drawOwnerTable();
+            loadPageSettingsForm();
+            drawManageCats();
+          }
+          setSyncText("Cloud Sync: Connected");
+        } else {
+          setSyncText("Cloud Sync: Initializing...");
+          docRef.set({
+            items: items,
+            categories: categories,
+            pageSettings: pageSettings,
+            updatedAt: Date.now()
+          }).then(function() {
+            setSyncText("Cloud Sync: Connected");
+          }).catch(function() {
+            setSyncText("Cloud Sync: Local mode");
+          });
+        }
+      }, function() {
+        setSyncText("Cloud Sync: Offline / Local mode");
+      });
+    }
+
+    function applyPageSettings() {
+      document.getElementById("hero-kicker-view").innerText = pageSettings.kicker || "";
+      document.getElementById("hero-title-view").innerText = pageSettings.title || "";
+      document.getElementById("hero-desc-view").innerText = pageSettings.desc || "";
+    }
+
+    function fillCategorySelects() {
+      var opts = "";
+      for (var i = 0; i < categories.length; i++) {
+        opts += '<option value="' + categories[i] + '">' + categories[i] + '</option>';
+      }
+      document.getElementById("p-cat").innerHTML = opts;
+      document.getElementById("edit-cat").innerHTML = opts;
+    }
+
+    function drawCats() {
+      var allCats = ["All"].concat(categories);
+      if (allCats.indexOf(activeCat) === -1) activeCat = "All";
+      var html = "";
+      for (var i = 0; i < allCats.length; i++) {
+        var c = allCats[i];
+        html += '<button type="button" class="cat-btn ' + (activeCat === c ? 'active' : '') + '" onclick="setCat(\'' + c.replace(/'/g, "\\'") + '\')">' + c + '</button>';
+      }
+      document.getElementById("cat-list").innerHTML = html;
+      fillCategorySelects();
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      drawCats();
+      drawProducts();
+    }
+
+    function pickSize(id, s) {
+      sizes[id] = s;
+      drawProducts();
+    }
+
+    function drawProducts() {
+      var grid = document.getElementById("prod-grid");
+      var html = "";
+      for (var i = 0; i < items.length; i++) {
+        var p = items[i];
+        if (activeCat !== "All" && p.cat !== activeCat) continue;
+        var out = p.stock <= 0;
+        var curSize = sizes[p.id] || "M";
+        sizes[p.id] = curSize;
+
+        html += '<div class="card">';
+        html += '<div style="position:relative;">';
+        html += '<img src="' + (p.img || FALLBACK_IMG) + '" alt="' + p.name + '" />';
+        if (out) html += '<span class="badge-out">SOLD OUT</span>';
+        html += '</div>';
+        html += '<div class="card-body">';
+        html += '<div style="font-size:0.75rem; color:var(--olive); font-weight:600;">' + p.cat + '</div>';
+        html += '<h3 style="font-size:1rem;">' + p.name + '</h3>';
+        html += '<div style="font-weight:700;">₹' + p.price + '</div>';
+        if (!out) {
+          html += '<div class="sizes">';
+          var szList = ["S", "M", "L", "XL"];
+          for (var j = 0; j < szList.length; j++) {
+            var s = szList[j];
+            html += '<button type="button" class="sz ' + (curSize === s ? 'sel' : '') + '" onclick="pickSize(' + p.id + ',\'' + s + '\')">' + s + '</button>';
+          }
+          html += '</div>';
+          html += '<button type="button" class="btn btn-brown" style="margin-top:auto;" onclick="addBag(' + p.id + ')">Add to Bag</button>';
+        } else {
+          html += '<button type="button" class="btn" disabled style="background:#888; color:#eee; margin-top:auto;">Out of Stock</button>';
+        }
+        html += '</div></div>';
+      }
+      grid.innerHTML = html || '<p style="padding:1rem; color:var(--text-muted);">No products in this category.</p>';
+    }
+
+    function addBag(id) {
+      var p = items.find(function(x) { return x.id === id; });
+      if (!p || p.stock <= 0) return;
+      var s = sizes[id] || "M";
+      bag.push({ id: p.id, name: p.name, price: p.price, size: s });
+      updateBag();
+      openCart();
+    }
+
+    function removeBag(idx) {
+      bag.splice(idx, 1);
+      updateBag();
+    }
+
+    function updateBag() {
+      document.getElementById("bag-count").innerText = bag.length;
+      var total = 0;
+      var html = "";
+      for (var i = 0; i < bag.length; i++) {
+        total += bag[i].price;
+        html += '<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border);">';
+        html += '<span>' + bag[i].name + ' (' + bag[i].size + ') - ₹' + bag[i].price + '</span>';
+        html += '<button type="button" onclick="removeBag(' + i + ')" style="color:red; background:none; border:none; cursor:pointer;">X</button>';
+        html += '</div>';
+      }
+      document.getElementById("bag-items").innerHTML = html || "Bag is empty.";
+      document.getElementById("bag-total").innerText = total;
+    }
+
+    function openCart() { document.getElementById("cart-modal").style.display = "flex"; }
+    function closeCart() { document.getElementById("cart-modal").style.display = "none"; }
+
+    function sendWhatsApp() {
+      if (bag.length === 0) return alert("Bag is empty!");
+      var n = document.getElementById("c-name").value.trim();
+      var ph = document.getElementById("c-phone").value.trim();
+      var ad = document.getElementById("c-addr").value.trim();
+      if (!n || !ph || !ad) return alert("Please fill name, phone, and address.");
+
+      var total = 0;
+      var list = "";
+      for (var i = 0; i < bag.length; i++) {
+        var b = bag[i];
+        total += b.price;
+        list += "• " + b.name + " (" + b.size + ") - ₹" + b.price + "\n";
+        var prod = items.find(function(x) { return x.id === b.id; });
+        if (prod && prod.stock > 0) {
+          prod.stock -= 1;
+          prod.sold = (prod.sold || 0) + 1;
+        }
+      }
+      saveAllData();
+      drawProducts();
+
+      var waNum = (pageSettings.wa || DEFAULT_WA).replace(/\D/g, "");
+      var msg = "*NEW ORDER — ROVEN*\nName: " + n + "\nPhone: " + ph + "\nAddress: " + ad + "\n\n*Items:*\n" + list + "\n*Total: ₹" + total + "*";
+      bag = [];
+      updateBag();
+      closeCart();
+      window.open("https://wa.me/" + waNum + "?text=" + encodeURIComponent(msg), "_blank");
+    }
+
+    function compressFileToDataUrl(file, callback) {
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var maxW = 650;
+          var scale = img.width > maxW ? (maxW / img.width) : 1;
+          var canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleNewImageFile(ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      compressFileToDataUrl(file, function(dataUrl) {
+        tempNewImg = dataUrl;
+        var prev = document.getElementById("new-img-preview");
+        prev.src = dataUrl;
+        prev.style.display = "block";
+      });
+    }
+
+    function handleEditImageFile(ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      compressFileToDataUrl(file, function(dataUrl) {
+        tempEditImg = dataUrl;
+        var prev = document.getElementById("edit-img-preview");
+        prev.src = dataUrl;
+        prev.style.display = "block";
+      });
+    }
+
+    /* Owner Functions */
+    function openOwner() { document.getElementById("owner-modal").style.display = "flex"; }
+    function closeOwner() { document.getElementById("owner-modal").style.display = "none"; }
+
+    function checkOwner() {
+      var val = document.getElementById("o-pass").value;
+      if (val === OWNER_PASS) {
+        isOwnerLoggedIn = true;
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("dash-box").style.display = "block";
+        switchAdminTab("products");
+        drawOwnerTable();
+        loadPageSettingsForm();
+        drawManageCats();
+      } else {
+        alert("Wrong Password!");
+      }
+    }
+
+    function switchAdminTab(tab) {
+      var isProd = tab === "products";
+      document.getElementById("admin-tab-products").style.display = isProd ? "block" : "none";
+      document.getElementById("admin-tab-page").style.display = isProd ? "none" : "block";
+      document.getElementById("tab-products-btn").className = isProd ? "btn btn-brown btn-sm" : "btn btn-outline btn-sm";
+      document.getElementById("tab-page-btn").className = !isProd ? "btn btn-brown btn-sm" : "btn btn-outline btn-sm";
+    }
+
+    function drawOwnerTable() {
+      var html = "";
+      for (var i = 0; i < items.length; i++) {
+        var p = items[i];
+        html += '<tr>';
+        html += '<td><img src="' + (p.img || FALLBACK_IMG) + '" style="width:42px; height:42px; object-fit:cover; border-radius:4px;" /></td>';
+        html += '<td><strong>' + p.name + '</strong><br><span style="font-size:0.72rem; color:var(--olive);">' + p.cat + '</span></td>';
+        html += '<td>₹' + p.price + '</td>';
+        html += '<td>' + (p.sold || 0) + '</td>';
+        html += '<td><strong>' + p.stock + '</strong></td>';
+        html += '<td style="white-space:nowrap;">';
+        html += '<button type="button" class="btn btn-outline btn-sm" onclick="chgStock(' + p.id + ',-1)">-</button> ';
+        html += '<button type="button" class="btn btn-outline btn-sm" onclick="chgStock(' + p.id + ',1)">+</button> ';
+        html += '<button type="button" class="btn btn-brown btn-sm" onclick="startEditProduct(' + p.id + ')">Edit</button> ';
+        html += '<button type="button" class="btn btn-outline btn-sm" style="color:red; border-color:red;" onclick="delItem(' + p.id + ')">Del</button>';
+        html += '</td></tr>';
+      }
+      document.getElementById("owner-table").innerHTML = html || '<tr><td colspan="6">No products yet.</td></tr>';
+    }
+
+    function chgStock(id, d) {
+      var p = items.find(function(x) { return x.id === id; });
+      if (p) {
+        p.stock = Math.max(0, p.stock + d);
+        saveAllData();
+        drawProducts();
+        drawOwnerTable();
+      }
+    }
+
+    function startEditProduct(id) {
+      var p = items.find(function(x) { return x.id === id; });
+      if (!p) return;
+      fillCategorySelects();
+      document.getElementById("edit-id").value = p.id;
+      document.getElementById("edit-name").value = p.name;
+      document.getElementById("edit-cat").value = p.cat;
+      document.getElementById("edit-price").value = p.price;
+      document.getElementById("edit-stock").value = p.stock;
+      document.getElementById("edit-sold").value = p.sold || 0;
+      document.getElementById("edit-file").value = "";
+      tempEditImg = p.img || FALLBACK_IMG;
+      var prev = document.getElementById("edit-img-preview");
+      prev.src = tempEditImg;
+      prev.style.display = "block";
+      var box = document.getElementById("edit-prod-box");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function cancelEditProduct() {
+      document.getElementById("edit-prod-box").style.display = "none";
+      tempEditImg = "";
+    }
+
+    function saveEditedProduct() {
+      var id = parseInt(document.getElementById("edit-id").value, 10);
+      var p = items.find(function(x) { return x.id === id; });
+      if (!p) return;
+
+      var name = document.getElementById("edit-name").value.trim();
+      var cat = document.getElementById("edit-cat").value;
+      var price = parseInt(document.getElementById("edit-price").value, 10);
+      var stock = parseInt(document.getElementById("edit-stock").value, 10);
+      var sold = parseInt(document.getElementById("edit-sold").value, 10);
+
+      if (!name || isNaN(price) || isNaN(stock)) return alert("Please enter valid name, price, and stock.");
+
+      p.name = name;
+      p.cat = cat;
+      p.price = Math.max(0, price);
+      p.stock = Math.max(0, stock);
+      p.sold = isNaN(sold) ? 0 : Math.max(0, sold);
+      if (tempEditImg) p.img = tempEditImg;
+
+      saveAllData();
+      drawProducts();
+      drawOwnerTable();
+      cancelEditProduct();
+      alert("Product updated!");
+    }
+
+    function delItem(id) {
+      items = items.filter(function(x) { return x.id !== id; });
+      saveAllData();
+      drawProducts();
+      drawOwnerTable();
+    }
+
+    function createProduct() {
+      var name = document.getElementById("p-name").value.trim();
+      var cat = document.getElementById("p-cat").value;
+      var price = parseInt(document.getElementById("p-price").value, 10);
+      var stock = parseInt(document.getElementById("p-stock").value, 10);
+      var img = tempNewImg || FALLBACK_IMG;
+
+      if (!name || isNaN(price) || isNaN(stock)) return alert("Fill name, price and stock!");
+
+      items.push({ id: Date.now(), name: name, cat: cat, price: price, stock: stock, sold: 0, img: img });
+      saveAllData();
+      drawProducts();
+      drawOwnerTable();
+
+      document.getElementById("p-name").value = "";
+      document.getElementById("p-price").value = "";
+      document.getElementById("p-stock").value = "";
+      document.getElementById("p-file").value = "";
+      tempNewImg = "";
+      var prev = document.getElementById("new-img-preview");
+      prev.src = "";
+      prev.style.display = "none";
+    }
+
+    function loadPageSettingsForm() {
+      document.getElementById("set-kicker").value = pageSettings.kicker || "";
+      document.getElementById("set-title").value = pageSettings.title || "";
+      document.getElementById("set-desc").value = pageSettings.desc || "";
+      document.getElementById("set-wa").value = pageSettings.wa || DEFAULT_WA;
+    }
+
+    function savePageSettings() {
+      pageSettings.kicker = document.getElementById("set-kicker").value.trim();
+      pageSettings.title = document.getElementById("set-title").value.trim();
+      pageSettings.desc = document.getElementById("set-desc").value.trim();
+      var waClean = document.getElementById("set-wa").value.replace(/\D/g, "");
+      if (waClean) pageSettings.wa = waClean;
+
+      saveAllData();
+      applyPageSettings();
+      alert("Customer page settings saved!");
+    }
+
+    function drawManageCats() {
+      var html = "";
+      for (var i = 0; i < categories.length; i++) {
+        var c = categories[i];
+        html += '<span style="background:var(--cream); border:1px solid var(--border); padding:4px 8px; border-radius:99px; font-size:0.8rem; display:inline-flex; align-items:center; gap:6px;">';
+        html += c;
+        html += '<button type="button" onclick="removeCategory(\'' + c.replace(/'/g, "\\'") + '\')" style="border:none; background:none; color:red; cursor:pointer; font-weight:bold;">x</button>';
+        html += '</span>';
+      }
+      document.getElementById("manage-cat-list").innerHTML = html;
+    }
+
+    function addCategory() {
+      var inp = document.getElementById("new-cat-name");
+      var val = inp.value.trim();
+      if (!val) return;
+      if (categories.indexOf(val) === -1) {
+        categories.push(val);
+        saveAllData();
+        drawCats();
+        drawManageCats();
+      }
+      inp.value = "";
+    }
+
+    function removeCategory(catName) {
+      if (categories.length <= 1) return alert("At least one category must stay.");
+      categories = categories.filter(function(c) { return c !== catName; });
+      saveAllData();
+      drawCats();
+      drawProducts();
+      drawManageCats();
+    }
+
+    applySavedTheme();
+    applyPageSettings();
+    drawCats();
+    drawProducts();
+    updateBag();
+    startCloudListener();
+  </script>
+</body>
+</html>
